@@ -1,0 +1,18 @@
+{
+  "name": "chemlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A GPU falling-sand chemistry sandbox with real-time 2D global illumination, air pressure, electricity and sonified reactions.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=iife --target=es2022 --loader:.wgsl=text --outfile=dist/chemlab.js --sourcemap",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit",
+    "shot": "node tools/shot.mjs"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.74",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
